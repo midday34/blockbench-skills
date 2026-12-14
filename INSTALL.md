@@ -1,0 +1,101 @@
+# Installation
+
+Extract the archive before running commands. Open a terminal in the folder containing this file. Pick one scope. Project installation uses an existing project root and is a good first test.
+
+## Manual installation without Python
+
+Copy the eight directories inside `skills/` into the destination below. Each skill should be one directory below the destination, for example `.agents/skills/blockbench/SKILL.md`. Keep the sibling names and internal files intact. The skill map is optional. Preserve unrelated skills.
+
+| Scope | Destination |
+|---|---|
+| One project | `<project>/.agents/skills/` |
+| Windows user | `%USERPROFILE%\.agents\skills\` |
+| macOS or Linux user | `~/.agents/skills/` |
+
+## Scripted installation
+
+Use Python 3.10 or later. Replace the sample path with your project root. The installer refuses existing skill names before copying. It leaves Codex settings and unrelated skills alone.
+
+### Windows PowerShell
+
+```powershell
+$Project = 'C:\Projects\My Models'
+py -3 -B scripts/check_environment.py
+py -3 -B scripts/install.py --project "$Project" --dry-run
+py -3 -B scripts/install.py --project "$Project"
+py -3 -B scripts/check_environment.py --skills "$Project\.agents\skills"
+```
+
+For user scope, use `py -3 -B scripts/install.py --user` instead of the project install. Verify with `--skills "$HOME\.agents\skills"`. If the Python launcher is unavailable, substitute a working Python 3 interpreter.
+
+### macOS and Linux
+
+```sh
+project="$HOME/Projects/My Models"
+python3 -B scripts/check_environment.py
+python3 -B scripts/install.py --project "$project" --dry-run
+python3 -B scripts/install.py --project "$project"
+python3 -B scripts/check_environment.py --skills "$project/.agents/skills"
+```
+
+For user scope, use `python3 -B scripts/install.py --user` instead. Verify with `--skills "$HOME/.agents/skills"`.
+
+## Confirm discovery
+
+Start a fresh Codex session in the installed project. Check the skills list or type `$blockbench`. Try `$blockbench List the available Blockbench workflows without opening or editing files.` If missing, confirm the directory depth and that the project is trusted and visible to the Codex environment. Check for duplicate skill names in both scopes. See [Codex skills](https://developers.openai.com/codex/skills/).
+
+## Optional offline tools
+
+Create the virtual environment in a persistent location. Here it lives alongside this guide. Use the same interpreter for validation and previews. Tell Codex its absolute path if needed.
+
+Windows PowerShell
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -B scripts/check_environment.py --require-preview
+```
+
+macOS and Linux
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -B scripts/check_environment.py --require-preview
+```
+
+The check reports executable visibility and imports. Desktop apps can be installed without being on PATH. Missing optional tools do not block planning. Offline checks support a subset of Blockbench 5 Generic Model files. See [limits and examples](skills/blockbench-validation/references/offline.md).
+
+## Optional live editor connection
+
+If you already have working Blockbench MCP tools, use them. Otherwise, one compatible implementation is [sosadly/blockbench-mcp](https://github.com/sosadly/blockbench-mcp). Review its installation and permissions before running third-party code. The plugin can execute scripts in the desktop editor. Use a trusted matching plugin and server, keep the connection local and follow the upstream Node.js requirements.
+
+For a same-machine setup, install Blockbench desktop, Git, Node.js and npm. Run these commands in a dedicated tools directory outside the skill folders.
+
+```sh
+git clone https://github.com/sosadly/blockbench-mcp.git
+cd blockbench-mcp
+npm install
+npm run build
+```
+
+In Blockbench desktop, open **File → Plugins → Load Plugin from File** and select `plugin/blockbench_mcp.js` from that checkout. Keep Blockbench open. In a terminal with Codex CLI, run `codex mcp list` and check for an existing registration. From the server checkout, register it once using the command for your shell.
+
+Windows PowerShell
+
+```powershell
+$Server = (Resolve-Path .\dist\index.js).Path
+codex mcp add blockbench -- node "$Server"
+```
+
+macOS and Linux
+
+```sh
+codex mcp add blockbench -- node "$PWD/dist/index.js"
+```
+
+Keep the server checkout at that path. Restart the Codex session and ask `$blockbench Call get_status and report the active project and editor version. Do not edit anything.` A successful response verifies the live connection. If the editor and Codex run in different environments, confirm that both the configured transport and file paths are available to the appropriate process. Use offline mode until the live connection works. See [Codex MCP](https://developers.openai.com/codex/mcp/).
+
+## Upgrade and removal
+
+Check [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md). Back up your installed folders outside the discovery directories. Review any local customizations, move the eight previous folders aside and install the new set. To uninstall, remove only the eight folders you installed. Any optional MCP registration and Python environment have independent lifecycles.

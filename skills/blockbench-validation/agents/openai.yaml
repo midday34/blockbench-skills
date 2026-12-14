@@ -1,0 +1,3 @@
+interface:
+  display_name: "Blockbench Validation"
+  short_description: "Check geometry, contact and animation playback"

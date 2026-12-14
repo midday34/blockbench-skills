@@ -1,0 +1,3 @@
+interface:
+  display_name: "Blockbench Animation"
+  short_description: "Stage readable poses, timing and secondary motion"

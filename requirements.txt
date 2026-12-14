@@ -1,0 +1,3 @@
+# Optional offline validation and GIF previews
+numpy>=1.24
+Pillow>=10
