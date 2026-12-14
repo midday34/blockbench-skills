@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem with a skill, installer or helper.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Remove tokens, personal paths, player identifiers and private assets before sharing.
+  - type: input
+    id: component
+    attributes:
+      label: Skill or tool and release version
+      placeholder: blockbench-validation, 1.1.1
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include OS, Codex version and applicable Blockbench, plugin, MCP or Python versions.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest prompt, command or input that triggers the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+      description: Include a short sanitized error excerpt if available.
+    validations:
+      required: true

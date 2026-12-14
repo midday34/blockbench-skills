@@ -1,0 +1,21 @@
+# Build and test output
+/dist/
+/build/
+/.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+*.egg-info/
+
+# Editor and local settings
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key
+/skills/*-local-environment/

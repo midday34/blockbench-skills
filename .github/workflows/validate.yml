@@ -1,0 +1,45 @@
+name: Validate
+
+on:
+  push:
+    tags-ignore: ['v*']
+  pull_request:
+  workflow_call:
+    inputs:
+      release_tag:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install validation dependencies
+        run: python -m pip install -r requirements.txt "PyYAML>=6.0.2,<7"
+      - name: Validate, package and test a clean installation
+        env:
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: python -B tests/validate.py
+      - name: Save tested release files
+        if: inputs.release_tag != '' && matrix.python == '3.13'
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: tested-release
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
