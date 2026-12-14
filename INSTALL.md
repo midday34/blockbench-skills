@@ -1,6 +1,54 @@
 # Installation
 
-Extract the archive before running commands. Open a terminal in the folder containing this file. Pick one scope. Project installation uses an existing project root and is a good first test.
+Choose one method per project. The CLI manages its own lockfile. The bundled Python installer and manual copy work independently. Avoid mixing methods for the same skill names.
+
+## Skills CLI
+
+Run these commands **inside the receiving project** with Node.js 22.20+ and npm. The examples pin [skills](https://github.com/vercel-labs/skills) to the version tested locally. GitHub sources require access to the repository. For a local checkout, replace `midday34/blockbench-skills` with the path to the extracted repository root.
+
+```sh
+npx skills@1.11.0 add midday34/blockbench-skills --list
+npx skills@1.11.0 add midday34/blockbench-skills --project --agent codex --skill "*" --yes
+npx skills@1.11.0 list
+```
+
+The quoted wildcard selects every skill for the specified agent. Omit `--yes` for interactive selection in a regular terminal. Back up existing skills before replacing them. The CLI records project installs in `skills-lock.json`. Review the [CLI telemetry settings](https://github.com/vercel-labs/skills/blob/main/docs/troubleshooting.md#telemetry) before using private sources.
+
+| Agent | Value for `--agent` | Project directory |
+| --- | --- | --- |
+| Codex | `codex` | `.agents/skills/` |
+| Claude Code | `claude-code` | `.claude/skills/` |
+| Cursor | `cursor` | `.agents/skills/` |
+| GitHub Copilot | `github-copilot` | `.agents/skills/` |
+
+The shared directory can affect several agents when a skill is removed. Use `--copy` to avoid symlinks. The CLI installs individual skill directories. Keep a repository checkout or release ZIP for the top-level scripts and optional dependency list. Restart your agent session after installation.
+
+### Selective installation
+
+The CLI does not follow Markdown links to install sibling skills. Every Blockbench skill contains links to siblings. For example, the animation skill links to the project, validation and ModelEngine guides. The individual folder still contains its own resources.
+
+```sh
+npx skills@1.11.0 add midday34/blockbench-skills --project --agent codex --skill blockbench-animation --yes
+```
+
+### Update or remove CLI installations
+
+For a Git-backed install, check project updates and update just this source. Use the exact source recorded in `skills-lock.json` if it differs from the shorthand below.
+
+```sh
+npx skills@1.11.0 check --project
+npx skills@1.11.0 update --project --source midday34/blockbench-skills
+```
+
+For a local folder source, refresh the folder and repeat the original `add` command. Version 1.11.0 skips local paths during `update`. To remove one skill, run the following command and review the selection.
+
+```sh
+npx skills@1.11.0 remove blockbench-animation --agent codex
+```
+
+## Local setup
+
+Extract the archive before running the commands below. Open a terminal in the folder containing this file.
 
 ## Manual installation without Python
 
@@ -96,6 +144,6 @@ codex mcp add blockbench -- node "$PWD/dist/index.js"
 
 Keep the server checkout at that path. Restart the Codex session and ask `$blockbench Call get_status and report the active project and editor version. Do not edit anything.` A successful response verifies the live connection. If the editor and Codex run in different environments, confirm that both the configured transport and file paths are available to the appropriate process. Use offline mode until the live connection works. See [Codex MCP](https://developers.openai.com/codex/mcp/).
 
-## Upgrade and removal
+## Upgrade and removal for manual and Python installs
 
 Check [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md). Back up your installed folders outside the discovery directories. Review any local customizations, move the eight previous folders aside and install the new set. To uninstall, remove only the eight folders you installed. Any optional MCP registration and Python environment have independent lifecycles.

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/midday34/blockbench-skills/actions/workflows/validate.yml"><img alt="Validation status" src="https://github.com/midday34/blockbench-skills/actions/workflows/validate.yml/badge.svg?branch=main"></a>
   <a href="#skills"><img alt="8 Codex skills" src="https://img.shields.io/badge/Codex-8%20skills-2375bf?style=flat-square"></a>
-  <a href="INSTALL.md"><img alt="Installer requires Python 3.10 or later" src="https://img.shields.io/badge/installer-Python%203.10%2B-425466?style=flat-square"></a>
+  <a href="INSTALL.md"><img alt="Python installer requires Python 3.10 or later" src="https://img.shields.io/badge/offline%20installer-Python%203.10%2B-425466?style=flat-square"></a>
   <a href="#licensing"><img alt="Content under CC BY-SA 4.0" src="https://img.shields.io/badge/content-CC%20BY--SA%204.0-27765b?style=flat-square"></a>
   <a href="#licensing"><img alt="Code under GPL version 3 only" src="https://img.shields.io/badge/code-GPL--3.0--only-27765b?style=flat-square"></a>
 </p>
@@ -22,14 +22,16 @@ Start with `$blockbench` to choose a workflow for your model. You can review a s
 
 ## Quick start
 
-Download and extract the repository or release archive. Open a terminal in the folder containing this README. With Python 3.10 or later, run the following commands, replacing the sample path with your existing project folder.
+From your **target project** directory, use the [skills CLI](https://skills.sh/docs/cli) with Node.js 22.20+ and npm. The first command lists the skills. The second installs the complete collection for Codex without prompting for individual skills.
 
 ```sh
-python -B scripts/install.py --project "/path/to/project" --dry-run
-python -B scripts/install.py --project "/path/to/project"
+npx skills@1.11.0 add midday34/blockbench-skills --list
+npx skills@1.11.0 add midday34/blockbench-skills --project --agent codex --skill "*" --yes
 ```
 
-The installer copies the skills into `<project>/.agents/skills/` and stops if a skill with the same name already exists. See the [installation guide](INSTALL.md) for Windows PowerShell, macOS, Linux, manual installation without Python and upgrades.
+All eight skills link to other skills in the collection. Install the full set to keep those references working. Back up local edits before using `--yes`. See [CLI options and updates](INSTALL.md#skills-cli) for other agents, selective installation and removal.
+
+**Prefer a local install?** Download the repository or release archive and follow the [Python installer](INSTALL.md#scripted-installation) or [manual instructions](INSTALL.md#manual-installation-without-python). These options work without Node.js.
 
 Start a **new Codex session** in that project. Try a read-only request first.
 
