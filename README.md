@@ -1,25 +1,71 @@
-# Blockbench Skills for Codex
+<h1 align="center">Blockbench Skills for Codex</h1>
 
-Eight skills for planning, building and reviewing Blockbench projects. Start with `$blockbench` or choose a specialist from the [skill map](skills/README.md).
+<p align="center">Build, texture and animate Minecraft models with Codex.</p>
 
-1. Extract the full ZIP and open the extracted folder.
-2. Follow [INSTALL.md](INSTALL.md) to install the skills into one project or your user account.
-3. Start a new Codex session in the target project and try a read-only request.
+<p align="center">
+  <a href="#skills"><img alt="8 Codex skills" src="https://img.shields.io/badge/Codex-8%20skills-2375bf?style=flat-square"></a>
+  <a href="INSTALL.md"><img alt="Installer requires Python 3.10 or later" src="https://img.shields.io/badge/installer-Python%203.10%2B-425466?style=flat-square"></a>
+  <a href="#licensing"><img alt="Content under CC BY-SA 4.0" src="https://img.shields.io/badge/content-CC%20BY--SA%204.0-27765b?style=flat-square"></a>
+  <a href="#licensing"><img alt="Code under GPL version 3 only" src="https://img.shields.io/badge/code-GPL--3.0--only-27765b?style=flat-square"></a>
+</p>
 
-```text
-$blockbench Review the silhouette and animation timing of my saved model. Do not edit anything.
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#skills">Skills</a> ·
+  <a href="INSTALL.md">Installation guide</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+Start with `$blockbench` to choose a workflow for your model. You can review a saved `.bbmodel` offline, work in the live Blockbench editor, or check a Java resource pack before handing it off.
+
+## Quick start
+
+Download and extract the repository or release archive. Open a terminal in the folder containing this README. With Python 3.10 or later, run the following commands, replacing the sample path with your existing project folder.
+
+```sh
+python -B scripts/install.py --project "/path/to/project" --dry-run
+python -B scripts/install.py --project "/path/to/project"
 ```
 
-| Mode | What you need |
-|---|---|
-| Planning, art direction and boss staging | Codex with the skills installed |
-| Snapshot, diff and scoped clip merge | Python 3.10+ and a plain JSON project |
-| Offline motion checks and GIF previews | Python with [optional dependencies](requirements.txt) and a [supported cube clip](skills/blockbench-validation/references/offline.md) |
-| Live editing and editor screenshots | Blockbench desktop, a compatible plugin and an MCP server registered in Codex |
+The installer copies the skills into `<project>/.agents/skills/` and stops if a skill with the same name already exists. See the [installation guide](INSTALL.md) for Windows PowerShell, macOS, Linux, manual installation without Python and upgrades.
 
-The package provides instructions and helpers. It includes no editor, MCP server, plugins, credentials, project assets or game runtime. You can use [the journal template](skills/blockbench/assets/project-journal.md) in your own workspace. No preset workspace layout is required.
+Start a **new Codex session** in that project. Try a read-only request first.
 
-See [release history](CHANGELOG.md). Keep the extracted folder for the installer, environment check and dependency list.
+```text
+$blockbench Review my saved model. Check the pivots and find any visible
+jump where the idle loop repeats. Report the parts and ticks involved.
+Leave the file unchanged.
+```
+
+## Skills
+
+| Skill | When to use it |
+| --- | --- |
+| [`$blockbench`](skills/blockbench/SKILL.md) | Identify the working model, choose a workflow and keep edits scoped to the requested parts. |
+| [`$blockbench-modeling`](skills/blockbench-modeling/SKILL.md) | Translate references into proportions, silhouettes, joints and in-game scale. |
+| [`$blockbench-texturing`](skills/blockbench-texturing/SKILL.md) | Lay out UVs, paint materials and align highlights across connected cubes. |
+| [`$blockbench-item-model`](skills/blockbench-item-model/SKILL.md) | Adjust Java item display transforms and trace model selectors to texture files. |
+| [`$blockbench-animation`](skills/blockbench-animation/SKILL.md) | Stage character poses, mechanical motion and secondary movement. |
+| [`$modelengine-animation`](skills/modelengine-animation/SKILL.md) | Prepare ModelEngine R4 rigs, hitboxes, layered clips and inverse kinematics. |
+| [`$modelengine-boss-design`](skills/modelengine-boss-design/SKILL.md) | Make attack cues, contact poses and phase changes readable from the player's viewpoint. |
+| [`$blockbench-validation`](skills/blockbench-validation/SKILL.md) | Inspect geometry, measure clip transitions and render fixed-camera GIF previews. |
+
+## Working with models
+
+| Task | Requirements |
+| --- | --- |
+| Plan a model or review a pose | Codex with the skills installed |
+| Compare saved revisions or merge selected clips | Python 3.10+ and a plain JSON project. See [file handling](skills/blockbench/references/projects.md#file-checks). |
+| Measure motion or render a GIF | A supported Blockbench 5 Generic Model with plain cubes. Motion checks use NumPy. GIFs also use Pillow. See [offline setup](INSTALL.md#optional-offline-tools). |
+| Edit the open model or capture editor screenshots | Blockbench desktop, a compatible plugin and a Model Context Protocol (MCP) server connected to Codex. See [live setup](INSTALL.md#optional-live-editor-connection). |
+
+**Which revision gets reviewed?** Offline tools read the saved file. If the editor has unsaved changes, use the live connection to inspect them or save the intended revision first.
+
+For a looping mechanism, the [transition checker](skills/blockbench-validation/references/offline.md#transitions) can sample an action starting at every tick of the background loop. It reports gaps and changes in corner velocity. Confirm blending and timing in the target runtime.
+
+## Related project
+
+See [Mythic Skills](https://github.com/midday34/mythic-skills) for binding an exported model to server events. Each collection installs independently.
 
 ## Licensing
 
