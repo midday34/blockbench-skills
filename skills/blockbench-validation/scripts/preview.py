@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 midday34
+# SPDX-License-Identifier: GPL-3.0-only
 """Render a fixed orthographic GIF from a supported numeric clip."""
 import argparse
 import base64

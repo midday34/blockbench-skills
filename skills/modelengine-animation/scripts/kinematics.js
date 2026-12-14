@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 midday34
+// SPDX-License-Identifier: GPL-3.0-only
 // Pure helpers for a guarded Blockbench script or Node. Points share one coordinate space.
 const RigMath = (() => {
   const sub = (a, b) => a.map((v, i) => v - b[i]);

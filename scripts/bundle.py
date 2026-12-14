@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 midday34
+# SPDX-License-Identifier: GPL-3.0-only
 """Portable bundle inventory shared by the installer and environment check."""
 from pathlib import Path
 

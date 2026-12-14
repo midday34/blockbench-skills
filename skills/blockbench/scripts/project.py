@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 midday34
+# SPDX-License-Identifier: GPL-3.0-only
 """Inspect plain JSON Blockbench projects without overwriting existing files."""
 import argparse
 import json

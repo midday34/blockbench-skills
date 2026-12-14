@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 midday34
+# SPDX-License-Identifier: GPL-3.0-only
 """Measure world corner motion across a clip cut or a running loop with an overlay."""
 import argparse
 import numpy as np

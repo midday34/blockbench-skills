@@ -1,0 +1,23 @@
+Blockbench Skills
+Copyright (c) 2026 midday34
+https://github.com/midday34/blockbench-skills
+
+License scope
+
+* Original skill instructions, documentation, references, templates,
+  examples embedded in Markdown, and descriptive metadata are licensed
+  under Creative Commons Attribution-ShareAlike 4.0 International
+  (CC-BY-SA-4.0). See LICENSES/CC-BY-SA-4.0.txt and https://creativecommons.org/licenses/by-sa/4.0/
+* Python and JavaScript source files, including installers and validators,
+  are licensed under the GNU General Public License, version 3 only
+  (GPL-3.0-only). See LICENSES/GPL-3.0-only.txt.
+
+Each license applies to its respective material. Third-party dependencies
+and the license texts themselves retain their own terms.
+
+Both licenses permit commercial use and resale subject to their terms.
+Using these tools alone does not impose either license on an independent
+output. If an output incorporates protected project material, the relevant
+license may apply to that material.
+
+See NOTICE for attribution. The full license texts govern.

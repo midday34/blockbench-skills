@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 midday34
+# SPDX-License-Identifier: GPL-3.0-only
 """Check the bundle and local features without accessing the editor or network."""
 import argparse
 import importlib

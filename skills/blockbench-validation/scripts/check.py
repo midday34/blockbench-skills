@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 midday34
+# SPDX-License-Identifier: GPL-3.0-only
 """Measure ground, support drift and selected cube intersections over a clip."""
 import argparse
 import numpy as np

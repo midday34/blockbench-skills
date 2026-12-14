@@ -20,3 +20,12 @@ $blockbench Review the silhouette and animation timing of my saved model. Do not
 The package provides instructions and helpers. It includes no editor, MCP server, plugins, credentials, project assets or game runtime. You can use [the journal template](skills/blockbench/assets/project-journal.md) in your own workspace. No preset workspace layout is required.
 
 See [release history](CHANGELOG.md). Keep the extracted folder for the installer, environment check and dependency list.
+
+## Licensing
+
+[Original project](https://github.com/midday34/blockbench-skills) by [midday34](https://github.com/midday34).
+
+- Skill text, documentation, templates and metadata use [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt).
+- Python and JavaScript source files use [GPL-3.0-only](LICENSES/GPL-3.0-only.txt).
+
+Commercial use and resale are allowed under the applicable terms. Independent work created with the tools can be sold without crediting this project. See [license scope](LICENSE) and [suggested attribution](NOTICE).

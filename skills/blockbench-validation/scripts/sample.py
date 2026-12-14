@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 midday34
+# SPDX-License-Identifier: GPL-3.0-only
 """Small numeric sampler for Blockbench 5 Generic Model cube projects."""
 import itertools
 import json
