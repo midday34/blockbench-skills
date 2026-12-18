@@ -1,0 +1,3 @@
+interface:
+  display_name: "Blockbench UV"
+  short_description: "Plan UV islands and check sharing, density and padding"

@@ -7,7 +7,8 @@ Start with `$blockbench` and the request, or invoke a specialist directly. Follo
 | [blockbench](blockbench/SKILL.md) | Brief, active project, version choice, scoped saves and handoff |
 | [blockbench-modeling](blockbench-modeling/SKILL.md) | Reference proportions, silhouette, geometry and joints |
 | [blockbench-item-model](blockbench-item-model/SKILL.md) | Java item constraints, display and resource packs |
-| [blockbench-texturing](blockbench-texturing/SKILL.md) | UVs, materials, pixel art and emissive layers |
+| [blockbench-uv](blockbench-uv/SKILL.md) | Island layout, mirroring, sharing, density and UV audit |
+| [blockbench-texturing](blockbench-texturing/SKILL.md) | Material painting, pixel art and emissive layers |
 | [blockbench-animation](blockbench-animation/SKILL.md) | Posing, weight, timing and secondary motion |
 | [modelengine-animation](modelengine-animation/SKILL.md) | ModelEngine R4 rig, states, tick timing and IK |
 | [blockbench-validation](blockbench-validation/SKILL.md) | Geometry review, motion checks and preview |

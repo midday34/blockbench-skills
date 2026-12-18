@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = (
     "blockbench", "blockbench-modeling", "blockbench-item-model",
-    "blockbench-texturing", "blockbench-animation", "blockbench-validation",
+    "blockbench-uv", "blockbench-texturing", "blockbench-animation", "blockbench-validation",
     "modelengine-animation", "modelengine-boss-design",
 )
 

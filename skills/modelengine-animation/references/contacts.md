@@ -65,7 +65,7 @@ Use the dimensions and timing below as examples. Measure the actual model and pr
   handoff frame; "magic" return = scale keys with step blinks at the rest pose.
   `BoneAnimator.interpolate` / Euler unwrap apply here too.
 - Left/right variants: author one track, mirror rotations (x, −y, −z) and positions
-  (−x, y, z), swap limb sides. Seeded RNG for "random" spasms (key every tick, ramp intensity).
-- Style knobs that users ask for: smooth (catmullrom, many keys) vs mechanical/jerky
+  (−x, y, z), swap limb sides. For spasms, shape an intensity envelope and add irregular accents. Sample every tick only if the intended shake requires it.
+- Style knobs that users ask for: smooth (catmullrom, spaced poses) vs mechanical/jerky
   (linear, holds = duplicate keys, 1–2-tick moves, 1-tick glitches, limbs lag the body by a
   tick). Record the chosen style per model in the project journal when available.

@@ -3,7 +3,7 @@
 ## Animation rules
 
 - **20 fps.** Minecraft ticks 20×/s (0.05 s). Animation snapping = 20; keyframes on 0.05 s
-  multiples and ≥ 0.05 s apart.
+  multiples and ≥ 0.05 s apart. This is the sampling grid. Start with meaningful poses and let interpolation fill the gaps. For IK, physics or complex constraints bake only the affected channels. When reducing keys, compare every tick including endpoints, world contacts, unwrapped turns, loop transitions and cue alignment at runtime speed. Preserve holds and script keys. Retain the original when equivalence cannot be verified.
 - **Interpolation:** `linear`, `catmullrom`, `step`. **Bezier → read as linear**, don't use it.
 - **Channels:** rotation / position / scale. **No MoLang** in values. Config
   `Process Empty Timeline` zeroes missing channels.

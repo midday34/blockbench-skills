@@ -16,6 +16,8 @@ Check the joint at maximum flexion, extension and twist. Track both sides of the
 
 Use geometry for silhouette, real depth, parallax or separate movement. Test painted cracks and shallow scratches at target distance first. Compare alternatives by visible faces, moving groups, texture area, overdraw and simultaneous instances. In ModelEngine, count cube-bearing bones separately. A temporary hidden part may still cost a rendered entity. Profile an exported build before claiming a performance gain.
 
+Group parts by what an editor would select, move or repaint together. Put joints where parts meet. Vary thickness by structural role, concentrate detail around focal or working parts and leave quiet planes between them. Use a consistent grid where it fits. Keep functional symmetry and allow asymmetric wear or fittings where the design explains them. Inspect the Outliner for temporary helpers, unnecessary nesting and repeated names after mirroring.
+
 ## Player scale
 
 For a default standing Minecraft player at 16 model units per block, mark the floor, eye line (about 25.92 units), head height (28.8) and two-block clearance (32). Adjust for actual pose, scale and mount offset. Place the focal feature for the intended viewing distance. Check block center, floor contact, interaction volume and the full animated envelope from first person. Exclude temporary measuring geometry from export.

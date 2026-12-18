@@ -4,6 +4,10 @@
 
 Identify the primary focal feature, secondary accents and background material. Compare the silhouette and value groups at gameplay distance before adding pixel noise. If the whole surface competes with the focal feature, reduce local contrast or group small marks into larger planes. Sample existing assets at native resolution. Match texel density across adjacent faces and avoid smoothing.
 
+## Paint across the assembly
+
+Read the workspace art guide when available. Sample the intended reference at native resolution. Compare the same planes across several segments, recording values for the top, side, underside and focal accent. Build a few anchor colors per material with intermediate tones where needed. Match the visual contrast and scale of marks without imposing a fixed palette count. Start with a broad transition across the silhouette, then add directional clusters, contact shading and rare highlights. Recheck the joins in motion and in a flat preview without emission.
+
 ## Painting by contact and growth
 
 | Surface | Where the value changes | Check |

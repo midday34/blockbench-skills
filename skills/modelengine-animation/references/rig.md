@@ -69,7 +69,7 @@ hands must be called `hand_*` (`claw_*` is not detected).
 
 **Naming style:** lower_snake_case, side suffix last; `root > body (pivot at waist) > head /
 arm_upper_x > arm_lower_x > hand_x`; legs `leg_upper_x > leg_lower_x > foot_x` directly under
-`root`; cubes named after their bone, second-skin cubes `<bone>_layer`, several `<bone>_1..n`.
+`root`; use [role-based cube names](../../blockbench/references/projects.md#new-parts) such as `visor`, `visor_layer`, `slat_1`, `slat_2`. Keep required bone tags and selector names intact.
 
 
 ## Common failures

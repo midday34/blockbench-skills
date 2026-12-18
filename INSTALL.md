@@ -52,7 +52,7 @@ Extract the archive before running the commands below. Open a terminal in the fo
 
 ## Manual installation without Python
 
-Copy the eight directories inside `skills/` into the destination below. Each skill should be one directory below the destination, for example `.agents/skills/blockbench/SKILL.md`. Keep the sibling names and internal files intact. The skill map is optional. Preserve unrelated skills.
+Copy the nine directories inside `skills/` into the destination below. Each skill should be one directory below the destination, for example `.agents/skills/blockbench/SKILL.md`. Keep the sibling names and internal files intact. The skill map is optional. Preserve unrelated skills.
 
 | Scope | Destination |
 |---|---|
@@ -112,7 +112,7 @@ python3 -m venv .venv
 .venv/bin/python -B scripts/check_environment.py --require-preview
 ```
 
-The check reports executable visibility and imports. Desktop apps can be installed without being on PATH. Missing optional tools do not block planning. Offline checks support a subset of Blockbench 5 Generic Model files. See [limits and examples](skills/blockbench-validation/references/offline.md).
+The check reports executable visibility and imports. Desktop apps can be installed without being on PATH. Missing optional tools do not block planning. The [UV audit](skills/blockbench-uv/references/audit.md) and project review support plain JSON Blockbench 4.x and 5.x files with Python alone. Motion checks support a subset of Blockbench 5 Generic Model files. See [limits and examples](skills/blockbench-validation/references/offline.md).
 
 ## Optional live editor connection
 
@@ -146,4 +146,4 @@ Keep the server checkout at that path. Restart the Codex session and ask `$block
 
 ## Upgrade and removal for manual and Python installs
 
-Check [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md). Back up your installed folders outside the discovery directories. Review any local customizations, move the eight previous folders aside and install the new set. To uninstall, remove only the eight folders you installed. Any optional MCP registration and Python environment have independent lifecycles.
+Check [VERSION](VERSION) and [CHANGELOG.md](CHANGELOG.md). Back up your installed folders outside the discovery directories. Review any local customizations, move the previous skill folders aside and install the new set. To uninstall, remove only the skill folders you installed. Any optional MCP registration and Python environment have independent lifecycles.

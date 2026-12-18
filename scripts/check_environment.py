@@ -14,7 +14,7 @@ from bundle import ROOT, SKILLS, verify
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skills", type=Path, default=ROOT / "skills",
-                        help="Directory containing the eight installed skill folders")
+                        help="Directory containing the installed skill folders")
     parser.add_argument("--require-preview", action="store_true",
                         help="Fail if the GIF dependencies are unavailable")
     args = parser.parse_args()

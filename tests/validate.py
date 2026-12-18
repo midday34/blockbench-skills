@@ -158,6 +158,12 @@ def main():
                 require((project / ".agents" / rel).read_bytes() == (ROOT / rel).read_bytes(),
                         f"Installation mismatch: {rel}")
         test_tools(target, work, run)
+        # Run the regression suite against the installed files from this archive.
+        tests = target.parent / "tests"
+        tests.mkdir()
+        for case in (ROOT / "tests").glob("test_*.py"):
+            shutil.copyfile(case, tests / case.name)
+        print(run("-m", "unittest", "discover", "-s", tests))
         digest = hashlib.sha256(archive.read_bytes()).hexdigest()
         print(f"Verified {archive.name} ({len(files)} files) SHA-256 {digest}")
         if tag:

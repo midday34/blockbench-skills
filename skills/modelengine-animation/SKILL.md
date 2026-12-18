@@ -15,3 +15,5 @@ Use [project handling](../blockbench/SKILL.md) for editor work. Confirm the runt
 [Validate](../blockbench-validation/SKILL.md) the saved clip and record gameplay assumptions. Treat editor playback, blueprint import and in-game behavior as separate checks.
 
 For continuous loops under an action use [layered motion](references/layered-motion.md).
+
+For related creatures keep a shared bone hierarchy, attachment names and clip interface where the anatomy permits. Map variants by stable bone roles, resolve each project's own IDs and account for different proportions. Test the smallest and largest variants for planted feet, held props, extremes and default state transitions. Document exceptions for the server configuration.

@@ -7,7 +7,7 @@ Use a [bug report](.github/ISSUE_TEMPLATE/bug.yml) for reproducible failures or 
 1. Start a branch from `main`. Keep the change focused on one workflow or defect.
 2. Edit the skill under `skills/`. Keep its entry point concise and put detailed procedures in linked references. Use relative links and portable paths. Keep user-specific settings outside the distribution.
 3. For a new skill, update the inventory in `scripts/bundle.py`, both skill maps and installation counts. Include attribution and copy the GPL text into any skill that ships executable scripts.
-4. Add a minimal regression case in `tests/` for changed helper behavior. Use synthetic inputs. Include the relevant versions and separate local results from editor and in-game observations in the pull request.
+4. Add a regression case in `tests/test_*.py` for changed helper behavior. Validation runs these tests beside the installed `skills/` directory in a temporary project. Use synthetic inputs. Include the relevant versions and separate local results from editor and in-game observations in the pull request.
 5. Check the [license terms](LICENSE) and [attribution](NOTICE). Submit changes under the applicable license for each file.
 
 ## Run checks locally

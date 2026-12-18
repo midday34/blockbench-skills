@@ -1,6 +1,6 @@
 # SPDX-FileCopyrightText: 2026 midday34
 # SPDX-License-Identifier: GPL-3.0-only
-"""Install the eight skills without changing Codex or MCP configuration."""
+"""Install the bundled skills without changing Codex or MCP configuration."""
 import argparse
 import shutil
 from pathlib import Path

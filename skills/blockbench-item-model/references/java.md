@@ -63,7 +63,7 @@ Create destination directories first. Set `base` to the editor host's namespace 
 if (Texture.all.length !== 1) throw Error("Expected one atlas");
 let m = Codecs.java_block.compile({raw:true}); if (typeof m==='string') m = JSON.parse(m);
 for (const k in m.textures) m.textures[k] = '<ns>:item/<name>';
-delete m.credit; delete m.groups; delete m.format_version;   // Blockbench-only keys
+// Preserve attribution. Omit editor metadata only as required by the target pack.
 Blockbench.writeFile(base+'models/item/<name>.json', {content: JSON.stringify(m,null,'\t')});
 Blockbench.writeFile(base+'items/<name>.json', {content: JSON.stringify(
   {model:{type:'minecraft:model', model:'<ns>:item/<name>'}}, null, '\t')});
