@@ -5,7 +5,11 @@ description: Build and export static Minecraft Java Block/Item models, tune disp
 
 # Java item workflow
 
-Follow [project handling](../blockbench/SKILL.md). Establish client version, namespace, intended slots, dimensions and orientation. For a prop held by an animated mob, keep its item file separate from the [rig attachment](../modelengine-animation/SKILL.md).
+For direct requests apply [Blockbench scope and briefing](../blockbench/SKILL.md) once before work.
+
+Resolve Java item use and scale before creating geometry. For source-only work defer namespace and pack decisions until needed. Check model-space bounds separately from display transforms. Inspect grip alignment and clipping in the intended hand before refining small details. Recheck after conversion or resizing.
+
+Establish applicable client version, intended slots, dimensions and orientation. For a prop held by an animated mob, keep its item file separate from the [rig attachment](../modelengine-animation/SKILL.md).
 
 1. Apply the [format constraints](references/java.md) before [shaping](../blockbench-modeling/SKILL.md). Check actual rotated extents and flat faces.
 2. Preserve existing [UVs](../blockbench-uv/SKILL.md) and [paint](../blockbench-texturing/SKILL.md) when adjusting display alone.

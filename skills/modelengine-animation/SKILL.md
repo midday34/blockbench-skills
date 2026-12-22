@@ -5,7 +5,11 @@ description: Rig and animate Generic Model mobs for ModelEngine R4 exports, incl
 
 # ModelEngine R4 animation
 
-Use [project handling](../blockbench/SKILL.md) for editor work. Confirm the runtime version, model ID, forward direction and units. This pipeline assumes Generic Model, forward −Z, character right +X and 16 model pixels per block.
+For direct requests apply [Blockbench scope and briefing](../blockbench/SKILL.md) once before work.
+
+For a new rig, map required states, gameplay contacts, attachments, hitboxes and moving supports before geometry. Verify pivot travel on the blockout before assigning UV space. Check exported names against any existing integrations and distinguish untested runtime assumptions.
+
+Confirm the runtime version, model ID, forward direction and units. This pipeline assumes Generic Model, forward −Z, character right +X and 16 model pixels per block.
 
 - For rig changes use [format limits and bone tags](references/rig.md). Audit parents and pivots, cube rotations, helper visibility and attachment names. Inspect downstream animation and skill references before renaming bones.
 - For clip work use [states and playback](references/states.md) and [motion design](../blockbench-animation/SKILL.md). Use 20 ticks per second for this pipeline. Check loop, override, exact event ticks and transitions under blending.

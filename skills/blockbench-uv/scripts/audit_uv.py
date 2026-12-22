@@ -123,7 +123,7 @@ def java_resource(textures, key):
     return "#" + key
 
 
-def audit(data, frames, show_groups, limit, padding=0):
+def audit(data, frames, show_groups, limit, padding=None, max_density=None):
     java = "meta" not in data
     if not java and str(data["meta"]["format_version"]).split(".")[0] not in ("4", "5"):
         raise ValueError("expected plain JSON Blockbench 4.x or 5.x")
@@ -184,14 +184,19 @@ def audit(data, frames, show_groups, limit, padding=0):
         if not all(math.isfinite(a) and a > 0 for a in grid):
             raise ValueError(f"invalid UV dimensions {grid}")
         frame = dimensions(tex, grid, sizes.get(slot))
+        if max_density is not None and not frame:
+            raise ValueError(f"density cap requires a known frame size for {slot}, supply --frame")
         if padding and not frame:
             raise ValueError(f"padding requires a known frame size for {slot}, supply --frame")
+        clearance = (1 if frame else 0) if padding is None else padding
         if frame:
             sx, sy = frame[0] / grid[0], frame[1] / grid[1]
         print(f"Slot {slot} {tex.get('name', '')} grid={grid} frame={frame or 'unknown, supply --frame'}")
         users, cubes, groups, densities = (defaultdict(list) for _ in range(4))
         notes = Counter()
         ratios = []
+        low, peak = math.inf, 0.0
+        measured = 0
 
         def note(kind, detail):
             notes[kind] += 1
@@ -213,12 +218,19 @@ def audit(data, frames, show_groups, limit, padding=0):
                 note("fractional", f"{label} {edges}")
             if w and h:
                 dx, dy = (A-a)*sx/w, (B-b)*sy/h
+                for axis, value in (("U", dx), ("V", dy)):
+                    measured += 1
+                    low, peak = min(low, value), max(peak, value)
+                    if max_density is not None and value > max_density:
+                        note("density excess", f"{label} {axis}={value} > {max_density}")
                 densities[group].append(math.sqrt(dx*dy))
                 ratios.append((max(dx/dy, dy/dx), label))
+            else:
+                note("unmeasured density", f"{label} degenerate face")
         # Keep the seam of a connected cube net flush. Disconnected islands
         # on the same cube still need clearance from one another.
         islands = defaultdict(set)
-        if padding:
+        if clearance:
             for i, rs in cubes.items():
                 for rect, seed in component_ids(rs).items():
                     islands[rect].add((i, seed))
@@ -228,22 +240,30 @@ def audit(data, frames, show_groups, limit, padding=0):
                 kind = "opposite parity" if len({v for _, v in users[r]}) > 1 else "shared"
                 note(kind, f"{r} {len(users[r])} users: " + ", ".join(label for label, _ in users[r][:limit]))
             for s in rects[i+1:]:
-                if s[0] >= r[2] and (not padding or (s[0] - r[2]) * sx >= padding):
+                if s[0] >= r[2] and (not clearance or (s[0] - r[2]) * sx >= clearance):
                     break
                 kind = overlap(r, s)
                 if kind:
                     note(kind, f"{users[r][0][0]} {r} and {users[s][0][0]} {s}")
-                elif padding and islands[r].isdisjoint(islands[s]):
+                elif clearance and islands[r].isdisjoint(islands[s]):
                     # Axis-aligned clearance for a square filtering footprint.
                     gap = max(0, (s[0] - r[2]) * sx, (s[1] - r[3]) * sy, (r[1] - s[3]) * sy)
-                    if gap + 1e-5 < padding:
+                    if gap + 1e-5 < clearance:
                         note("padding", f"{gap:g}px between {users[r][0][0]} and {users[s][0][0]}")
         full = [rs for rs in cubes.values() if len(rs) == 6 and len(set(rs)) == 6]
         print(f"faces={len(faces)} unique={len(rects)} UV coverage={coverage(rects, *grid):.2f}% "
               f"edge-connected={sum(components(rs)==1 for rs in full)}/{len(full)}")
         print("Counts", dict(notes))
+        if not frame:
+            print("Density, stretch and spacing unavailable, supply --frame")
+        else:
+            print(f"spacing={clearance}px pairs below={notes['padding']}" if clearance else "spacing disabled")
+            bounds = f"min density={low} max density={peak}" if measured else "density unknown"
+            cap = f" cap={max_density} excess axes={notes['density excess']}" if max_density is not None else ""
+            print(f"measured axes={measured} {bounds}{cap}")
         if ratios:
             print(f"median density={median(v for vs in densities.values() for v in vs):.3f} texels/unit")
+            print(f"max axis ratio={max(ratios)[0]:.3f}")
             for ratio, label in sorted(ratios, reverse=True)[:limit]:
                 print(f"axis ratio={ratio:.2f} {label}")
         if show_groups:
@@ -257,13 +277,18 @@ if __name__ == "__main__":
     parser.add_argument("model", type=Path)
     parser.add_argument("--frame", action="append", type=frame_size, default=[], metavar="SLOT=WxH")
     parser.add_argument("--groups", action="store_true")
+    parser.add_argument("--max-density", type=float, metavar="D",
+                        help="Report each measured UV axis above D physical texels per model unit")
     parser.add_argument("--examples", type=int, default=3)
-    parser.add_argument("--padding", type=int, default=0, metavar="PX",
-                        help="Review physical spacing between independent cube islands")
+    parser.add_argument("--padding", type=int, metavar="PX",
+                        help="Review island spacing (default 1 px for known frames, 0 disables)")
     args = parser.parse_args()
-    if args.examples < 0 or args.padding < 0:
+    if args.max_density is not None and not (math.isfinite(args.max_density) and args.max_density > 0):
+        parser.error("max-density must be positive and finite")
+    if args.examples < 0 or (args.padding is not None and args.padding < 0):
         parser.error("examples and padding must be nonnegative")
     try:
-        audit(json.loads(args.model.read_bytes()), args.frame, args.groups, args.examples, args.padding)
+        audit(json.loads(args.model.read_bytes()), args.frame, args.groups, args.examples,
+              args.padding, args.max_density)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, OverflowError) as exc:
         raise SystemExit(f"Cannot audit UVs: {exc}") from exc

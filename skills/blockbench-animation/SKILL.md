@@ -5,7 +5,11 @@ description: Stage or revise Blockbench character and mechanism motion, especial
 
 # Stage the action
 
-Identify the event the viewer should perceive, the applied force and the supports. Preserve approved timing or discuss a gameplay change when moving a contact affects integration. Work through [project handling](../blockbench/SKILL.md) for live edits.
+For direct requests apply [Blockbench scope and briefing](../blockbench/SKILL.md) once before work.
+
+Before refining curves, compare the key poses against the intended action at normal speed and verify planted supports. For a sequence, test one representative clip through recovery before propagating timing. Recheck the edited clip in context after blending.
+
+Identify the event the viewer should perceive, the applied force and the supports. Preserve approved timing or discuss a gameplay change when moving a contact affects integration.
 
 - For reference poses, stiff movement or weak attacks, use [posing and timing](references/motion.md).
 - For props, falling pieces and transformations, use [secondary motion](references/secondary.md).

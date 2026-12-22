@@ -27,3 +27,11 @@ A per-face project can hold connected nets. For a cuboid of physical spans X,Y,Z
 - Use automatic packing only when it preserves required adjacency, sharing and orientation. For additions build occupancy per texture in physical pixels with outward-rounded bounds, padding, hidden users and all affected layers. Protect painted but unreferenced areas too. Search for a free footprint for the entire island near its assembly. Avoid partial auto-packing over existing art.
 - For existing paint, snapshot UVs, face rotation, bindings and bitmaps first. If size changes, check whether retained mapping is acceptable. For a remap copy pixels from the snapshot with nearest sampling, including every frame and linked mask. Preserve old pixels while any consumer remains. Check outside the intended changes against the snapshot.
 - Inspect an asymmetric seam marker on a disposable preview when authorized. For read-only work follow an existing directional feature. Confirm both ends of a moving stripe, mirrored sides, light direction, transparency and layer registration. Examine the object with emission off and again in the target renderer.
+
+## Reuse and atlas size
+
+For repeated parts, test one representative pair. Share a net only if dimensions, orientation, material, lighting and future edits agree. Separate markings, directional wear, asymmetric shading and independently edited variants. Joint edits should have predictable effects. Recheck all consumers after packing.
+
+For a sparse new atlas, trial a smaller supported frame with the same physical spans, grouping, padding and room for planned additions. Compare occupied bounds and actual fit. Keep the larger frame when the smaller one breaks a constraint or makes assemblies difficult to edit. Connectivity alone cannot establish paintability. Do not repack approved work just to improve coverage.
+
+For a strict density cap D, a mapped span of length L admits at most floor(L × D) whole texels. If that is zero, resolve the conflict before detailing. Consider painting a flat detail onto its support or revising an unapproved dimension. Keep approved geometry and limits intact unless the user chooses a change. Check both axes after rotation and every resize.

@@ -1,13 +1,19 @@
 ---
 name: blockbench
-description: Route a Blockbench project brief, inspect an existing model, choose the correct working file and manage scoped edits with live MCP or offline file tools.
+description: Start a new Blockbench model, clarify a redesign, coordinate geometry through painting and handoff, inspect a project or scope a targeted edit using MCP or offline tools.
 ---
 
 # Blockbench entry point
 
-Read the request and any existing project notes. Consult workspace instructions for local paths, connection details and project records when available. Identify the asset, requested operation, target runtime and approved constraints. For discussion or inspection, keep the project read-only. Ask together only for missing decisions that materially affect the result.
+Read the request, workspace instructions and current project notes. For live inspection start with `get_status`. Inspect the actual references, approved variant and applicable art direction before choosing a design.
+
+- Discussion or audit → stay read-only. Report findings without fixing them.
+- Focused change → resolve only consequential ambiguity, preserve unrelated work and check the affected stages. Do not restart intake on each follow-up.
+- New model or substantial redesign → follow [briefing](references/briefing.md) before creating a tab, writing project files or editing. Resolve intended use, format, physical scale, detail level, design and deliverable. For low-poly builds agree on an approximate cube budget or accept explicit delegation. For textured builds settle the density target or hard limit before shaping. Ask about missing consequential choices together and wait for answers before dependent work. Include a separate review mode question in this round even when the design brief is complete, unless the user already chose or delegated a mode or specified checkpoints.
 
 ## Choose a workflow
+
+Read every applicable skill below before planning its work. A link alone does not load instructions. Reuse instructions already in context. On a direct specialist call return here once for scope and sequencing. Revisit the selection if the brief changes.
 
 - Shape, proportions, joints or reference analysis → [modeling](../blockbench-modeling/SKILL.md).
 - Java item format, display or resource pack → [items](../blockbench-item-model/SKILL.md).
@@ -17,6 +23,14 @@ Read the request and any existing project notes. Consult workspace instructions 
 - ModelEngine R4 rig, hitboxes, states or IK → [runtime animation](../modelengine-animation/SKILL.md).
 - Geometry audit, playback checks or GIF → [validation](../blockbench-validation/SKILL.md).
 - Boss silhouettes, phase changes or attack cues → [boss staging](../modelengine-boss-design/SKILL.md).
+
+## Run the build
+
+For a new painted model combine modeling, UVs, texturing and validation with the target format skill when applicable. Add motion and boss skills only where relevant. For reference builds make a [reference breakdown](../blockbench-modeling/references/shape.md#reference-breakdown) before the first cube. Plan rig and display constraints before shaping. Summarize the resolved brief, assumptions, stages and review points before building.
+
+Follow the [stage checks](references/workflow.md) in order for applicable work. Compare matched reference views at blockout, detailed geometry and final paint. Map material boundaries during reference analysis and simplify geometry before showing detailed work. Verify UV organization and density, inspect the chosen style model and atlas before painting, then refine material surfaces and review small motifs at actual resolution before handoff. Correct in-scope defects and repeat affected checks. Record intentional exceptions and unavailable checks separately.
+
+Offer collaborative (recommended), autonomous and step-by-step review. Honor changes mid-task. In collaborative mode show the silhouette, detailed geometry and base colors separately when applicable. At each review present the actual result, ask for feedback and wait before advancing. Follow a user request for autonomous work or different checkpoints. In every mode recheck the saved result against the brief using [validation](../blockbench-validation/SKILL.md).
 
 ## Choose the available mode
 

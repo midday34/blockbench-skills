@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- Added a project briefing with review modes, reference checks and a low-poly cube budget.
+- Added a simplification pass, material mapping and checks for surface shading and small motifs at native resolution.
+- Extended the UV audit with per-axis density limits, stretch reporting and a default one-pixel spacing check for known texture frames.
+- Expanded the clean-install suite to 18 regression tests.
+
 ## 1.2.0
 
 - Added `blockbench-uv` for laying out cube islands, planning mirrored and shared artwork, and checking texel density, overlap and padding. Java texture aliases that point to the same image are checked together.
